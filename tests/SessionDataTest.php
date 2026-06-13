@@ -49,13 +49,22 @@ class SessionDataTest extends TestCase
 
         Auth::login($admin);
         Session::put('my_custom_data', 'foo');
+        $initialSessionId = Session::getId();
+        $initialToken = Session::token();
 
         Possession::possess($user1);
 
         $this->assertEquals('foo', Session::get('my_custom_data'));
+        $this->assertNotEquals($initialSessionId, Session::getId());
+        $this->assertNotEquals($initialToken, Session::token());
+
+        $possessedSessionId = Session::getId();
+        $possessedToken = Session::token();
 
         Possession::unpossess();
 
         $this->assertEquals('foo', Session::get('my_custom_data'));
+        $this->assertNotEquals($possessedSessionId, Session::getId());
+        $this->assertNotEquals($possessedToken, Session::token());
     }
 }
