@@ -96,8 +96,7 @@ class PossessionManager
 		Auth::logout();
 	 }
 
-	 Session::invalidate();
+	 Session::regenerate();
 	 Session::regenerateToken();
-	 Session::flush();
   }
 }
